@@ -1,143 +1,54 @@
 <?php
 
+use App\Models\Code;
 use Illuminate\Support\Facades\Route;
-use app\Http\Controllers\ProjectController;
 
 Route::get('/', function () {
-    $projects = [
-        [
-            'id' => 1,
-            'title' => 'Portfolio ESGI',
-            'description' => 'Personal Website for academic projects, built with Laravel and Tailwind.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 2,
-            'title' => 'Game Code Snippets for Schüts',
-            'description' => 'Snippets of my code that I\'d like to share.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 3,
-            'title' => 'Upcoming features',
-            'description' => 'Tasks management with filters and priorities.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 4,
-            'title' => 'Promotional Blog',
-            'description' => 'Articles about features and upcoming games or updates',
-            'status' => 'en_cours'
-        ],
-    ];
-
-
-    return view('home',[
-        'title'=> 'home . SCHÜT',
-        'owner_firstname' => config('schuts.owner_firstname'),
-        'owner_lastname' => config('schuts.owner_lastname'),
-        'game_name'=> config('schuts.game_name'),
-        'projects' => array_slice($projects, 0 , 3),
-    ]);
+    return view('home');
 })->name('home');
 
-Route::get('/contact', function () {
-    return view('contact',[
-        'title' => 'contact . Schuts',
-    ]);
-})->name('contact');
+Route::get('/snippets', function () {
+    $snippets = Code::all();
 
-Route::get('/shut', function() {
-    return view('shut');
-})->name('shut');
+    return view('snippets.index', compact('snippets'));
+})->name('snippets.index');
 
-Route::get('/game', function () {
+Route::get('/wall', function () {
+    return view('wall.index');
+})->name('wall.index');
+
+Route::get('/a-propos', function () {
     $faqs = [
         [
-            'question' => 'What motivated you to create this game?',
-            'answer' => 'Answer by HL coming soon.',
+            'question' => "Qu'est-ce qui vous a motivé à créer ce jeu ?",
+            'answer' => 'Réponse de Hugo Lucas à venir.',
         ],
         [
-            'question' => 'What challenges did face while developing it?',
-            'answer' => 'Answer by HL coming soon.',
+            'question' => 'Quels défis avez-vous rencontrés pendant le développement ?',
+            'answer' => 'Réponse de Hugo Lucas à venir.',
         ],
         [
-            'question' => 'What advice would you give to people dev their own games?',
-            'answer' => 'Answer by HL coming soon.',
+            'question' => 'Quels conseils donneriez-vous aux personnes qui développent leur propre jeu ?',
+            'answer' => 'Réponse de Hugo Lucas à venir.',
         ],
     ];
 
-    return view('game',compact('faqs'),
-        [
-        'title'=> 'game.Schuts',
+    return view('about', [
+        'faqs' => $faqs,
         'owner_firstname' => config('schuts.owner_firstname'),
-        'game_name' => config('schuts.game_name'),
-        ]);
-})->name('game');
+    ]);
+})->name('about');
 
-Route::get('/projects', function() {
-    $projects = [
-        [
-            'id' => 1,
-            'title' => 'Portfolio ESGI',
-            'description' => 'Personal Website for academic projects, built with Laravel and Tailwind.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 2,
-            'title' => 'Game Code Snippets for Schüts',
-            'description' => 'Snippets of my code that I\'d like to share.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 3,
-            'title' => 'Upcoming features',
-            'description' => 'Tasks management with filters and priorities.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 4,
-            'title' => 'Promotional Blog',
-            'description' => 'Articles about features and upcoming games or updates',
-            'status' => 'en_cours'
-        ],
-    ];
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
 
-    return view('projects.index', compact('projects'));
-})->name('projects.index');
+Route::get('/{snippetUrl}', function (string $snippetUrl) {
+    $snippet = Code::where('url', '/' . $snippetUrl)->first();
 
-Route::get('/projects/{id}', function(int $id) {
-    $projects = [
-    [
-            'id' => 1,
-            'title' => 'Portfolio ESGI',
-            'description' => 'Personal Website for academic projects, built with Laravel and Tailwind.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 2,
-            'title' => 'Game Code Snippets for Schüts',
-            'description' => 'Snippets of my code that I\'d like to share.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 3,
-            'title' => 'Upcoming features',
-            'description' => 'Tasks management with filters and priorities.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 4,
-            'title' => 'Promotional Blog',
-            'description' => 'Articles about features and upcoming games or updates',
-            'status' => 'en_cours'
-        ],
-    ];
-
-    foreach ($projects as $project) {
-        if ($project['id'] === $id) {
-            return view('projects.show', compact('project'));
-        }
+    if (! $snippet) {
+        abort(404);
     }
-    abort(404);
-})->whereNumber('id')->name('projects.show');
+
+    return view('snippets.show', compact('snippet'));
+})->where('snippetUrl', '[a-zA-Z0-9-]+')->name('snippets.show');

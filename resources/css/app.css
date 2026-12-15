@@ -2,12 +2,37 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Oxanium', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-schut-blue: #2424ff;
 }
 
 [x-cloak] {
     display: none !important;
+}
+
+@keyframes title-tilt {
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+.title-tilt {
+    animation: title-tilt 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .title-tilt {
+        animation: none;
+    }
 }
