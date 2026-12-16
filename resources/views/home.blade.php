@@ -48,10 +48,10 @@
         <div class="mt-6 grid gap-6 sm:grid-cols-3">
             @forelse ($projects as $project)
                 <article class="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
-                    <x-status-badge :status="$project['status']" />
-                    <h3 class="mt-4 font-semibold text-stone-900">{{ $project['title'] }}</h3>
-                    <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600">{{ $project['description'] }}</p>
-                    <a href="{{ route('projects.show', $project['id']) }}" class="mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-500">Voir le projet →</a>
+                    <x-status-badge :status="$project->status" />
+                    <h3 class="mt-4 font-semibold text-stone-900">{{ $project->title }}</h3>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-stone-600">{{ $project->description }}</p>
+                    <a href="{{ route('projects.show', $project) }}" class="mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-500">Voir le projet →</a>
                 </article>
             @empty
                 <p class="text-stone-500 sm:col-span-3">Aucun projet pour le moment.</p>

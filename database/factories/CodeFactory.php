@@ -17,8 +17,13 @@ class CodeFactory extends Factory
      */
     public function definition(): array
     {
+        $title = fake()->sentences(3);
+
         return [
-            //
+            'title' => $title,
+            'description' => fake()->paragraph(),
+            'url' => 'https://'.Str::slug($title).'example.com',
+            'status' => fake()->randomElement(['en_cours', 'termine']),
         ];
     }
 }

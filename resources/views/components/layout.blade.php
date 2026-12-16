@@ -46,6 +46,7 @@
                 </div>
             </div>
         </footer>
-
+        @livewireScripts
+        @fluxScripts
     </body>
 </html>

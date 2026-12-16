@@ -16,6 +16,8 @@
             <aside class="space-y-6">
                 <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
                     <h2 class="font-semibold text-stone-900">Technologies</h2>
+                    {{ $var }}
+                    {!! $var !!}
                     <div class="mt-4 flex flex-wrap gap-2">
                         @foreach ($project['technologies'] as $technology)
                             <span class="rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-700">{{ $technology }}</span>

@@ -1,7 +1,7 @@
 <x-layout title="Game . Schüts">
 
     <!-- View example, can be modified later  -->
-    <main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:py-16">
         <div class="hidden size-30 items-center justify-center rounded-full bg-linear-to-br from-indigo-500 to-sky-400 text-4xl font-semibold text-white shadow-lg md:flex">
                 {{ $game_name }}
         </div>
@@ -14,27 +14,30 @@
 
             <div class="mt-6 divide-y divide-stone-200 rounded-2xl bg-white ring-1 ring-stone-200">
                 @foreach ($faqs as $faq)
-                <div x-data="{open: false,}">
+                <div x-data="{
+                open: false,
+                }">
                     <button
                         type="button"
                         class="flex w-full items-center justify-between px-6 py-4 text-left font-medium text-stone-900"
-                        x-on:click="open = ! open"
+                        x-on:click="open = !open"
                     >
                         {{ $faq['question'] }}
-                        <span class="text-indigo-600 transition-all">+</span>
+                        <span class="text-indigo-600 "x-text="open ? '-' : '+'">+</span>
                     </button>
                     <div
-                        class=" px-6 pb-4 text-stone-600"
                         x-show="open"
                         x-collapse
                         x-claok
                     >
-                        {{ $faq['answer'] }}
+                        <div class=" px-6 pb-4 text-stone-600">
+                            {{ $faq['answer'] }}
+                        </div>
                     </div>
                 </div>
                 @endforeach
             </div>
         </section>
-    </main>
+    </div>
     
 </x-layout>
