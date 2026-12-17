@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProjectRequest;
 use App\Models\Project;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,10 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        //
+
+        return view('projects.index', [
+            'projects' => Project::latest()->get(),
+        ]);
     }
 
     /**
@@ -21,22 +25,28 @@ class ProjectController extends Controller
     public function create()
     {
         //
+        return view('projects.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
-    }
+    /* public function store(StoreProjectRequest $request) */
+    /* { */
+    /*     $project = Project::create($request->validated()); */
+    /**/
+    /*     return redirect()->route('projects.show', $project) */
+    /*     ->with('success', 'Project Created!'); */
+    /* } */
 
     /**
      * Display the specified resource.
      */
     public function show(Project $project)
     {
-        //
+        return view('projects.show', [
+            'project' => $project,
+        ]);
     }
 
     /**
@@ -44,7 +54,9 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        //
+        return view('projects.edit', [
+            'project' => $project,
+        ]);
     }
 
     /**
@@ -52,7 +64,10 @@ class ProjectController extends Controller
      */
     public function update(Request $request, Project $project)
     {
-        //
+        $project->update($request->validated());
+
+        return redirect()->route('project.show', $project)
+            ->with('success', 'Project updated!');
     }
 
     /**
@@ -60,6 +75,14 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project)
     {
-        //
+        $project->delete();
+
+        return redirect()->route('projects.index')
+            ->with('success', 'Project deleted!');
+    }
+
+    public function play()
+    {
+        return view('game.play');
     }
 }
