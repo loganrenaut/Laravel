@@ -43,5 +43,4 @@ class CodeSeeder extends Seeder
 
         Project::factory()->count(4)->create();
     }
-    }
 }

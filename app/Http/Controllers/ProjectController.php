@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Http\Requests\StoreProjectRequest;
 use App\Models\Project;
 use Illuminate\Http\Request;
 
@@ -34,7 +34,7 @@ class ProjectController extends Controller
     {
         $project = Project::create($request->validated());
 
-        return redirect()->route('project.show', $project)
+        return redirect()->route('projects.show', $project)
         ->with('success', 'Project Created!');
     }
 
@@ -67,7 +67,7 @@ class ProjectController extends Controller
         $project->update($request->validated());
 
         return redirect()->route('project.show', $project)
-        ->ith('success', 'Project updated!');
+        ->with('success', 'Project updated!');
     }
 
     /**
@@ -79,5 +79,9 @@ class ProjectController extends Controller
 
         return redirect()->route('projects.index')
         ->with('success', 'Project deleted!');
+    }
+
+    public function play() {
+        return view('game.play');
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use app\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
@@ -76,69 +76,14 @@ Route::get('/game', function () {
         ]);
 })->name('game');
 
-Route::get('/projects', function() {
-    $projects = [
-        [
-            'id' => 1,
-            'title' => 'Portfolio ESGI',
-            'description' => 'Personal Website for academic projects, built with Laravel and Tailwind.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 2,
-            'title' => 'Game Code Snippets for Schüts',
-            'description' => 'Snippets of my code that I\'d like to share.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 3,
-            'title' => 'Upcoming features',
-            'description' => 'Tasks management with filters and priorities.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 4,
-            'title' => 'Promotional Blog',
-            'description' => 'Articles about features and upcoming games or updates',
-            'status' => 'en_cours'
-        ],
-    ];
 
-    return view('projects.index', compact('projects'));
-})->name('projects.index');
+Route::get('/projects', [ProjectController::class, 'index'])
+->name('projects.index');
 
-Route::get('/projects/{id}', function(int $id) {
-    $projects = [
-    [
-            'id' => 1,
-            'title' => 'Portfolio ESGI',
-            'description' => 'Personal Website for academic projects, built with Laravel and Tailwind.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 2,
-            'title' => 'Game Code Snippets for Schüts',
-            'description' => 'Snippets of my code that I\'d like to share.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 3,
-            'title' => 'Upcoming features',
-            'description' => 'Tasks management with filters and priorities.',
-            'status' => 'en_cours'
-        ],
-        [
-            'id' => 4,
-            'title' => 'Promotional Blog',
-            'description' => 'Articles about features and upcoming games or updates',
-            'status' => 'en_cours'
-        ],
-    ];
+Route::get('/projects/{project}', [ProjectController::class, 'show'])
+->name('projects,show');
 
-    foreach ($projects as $project) {
-        if ($project['id'] === $id) {
-            return view('projects.show', compact('project'));
-        }
-    }
-    abort(404);
-})->whereNumber('id')->name('projects.show');
+Route::get('/game/play', [ProjectController::class, 'play'])
+->name('game.play');
+
+Route::resource('projects', ProjectController::class);
