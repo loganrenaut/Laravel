@@ -1,11 +1,11 @@
 @props(['active' => false])
+
 <a
-    {{ $attributes -> class ([
-        'rounded-full px-4 py-2 text-sm font-medium transition-colors',
-        'Bg-indigo-50 text-indigo-700' => $active,
-        'text-stone-600 hover:bg-stone-100 hover:text-stone-900' => !$active
-        ]) }} >
-
-        {{ $slot }}
-
+    {{ $attributes->class([
+        'inline-flex min-w-32 items-center justify-center border-4 border-schut-blue bg-black px-4 py-2 text-center text-sm font-bold uppercase tracking-widest text-white transition-colors duration-150',
+        'bg-schut-blue' => $active,
+        'hover:bg-schut-blue' => ! $active,
+    ]) }}
+>
+    {{ $slot }}
 </a>
